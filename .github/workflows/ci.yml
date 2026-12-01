@@ -63,7 +63,7 @@ jobs:
           cli=$(grep -oP 'github.com/a-h/templ/cmd/templ@\Kv[0-9.]+' Dockerfile)
           test -n "$mod" || { echo "no templ dependency in go.mod"; exit 1; }
           test "$mod" = "$cli" || { echo "go.mod templ $mod != Dockerfile templ CLI $cli"; exit 1; }
-      - uses: jdx/mise-action@v5.2.4
+      - uses: jdx/mise-action@v5.3.0
         with:
           install_args: >-
             go
@@ -92,7 +92,7 @@ jobs:
         with:
           egress-policy: audit
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v5.2.4
+      - uses: jdx/mise-action@v5.3.0
         with:
           install_args: >-
             go
@@ -123,7 +123,7 @@ jobs:
         with:
           fetch-depth: 0 # full history is required by the gitleaks history scan
           persist-credentials: false # keep the checkout token out of git config
-      - uses: jdx/mise-action@v5.2.4
+      - uses: jdx/mise-action@v5.3.0
         with:
           install_args: >-
             go
