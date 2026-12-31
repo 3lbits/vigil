@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/PuerkitoBio/goquery"
 	"github.com/a-h/templ"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
 
@@ -39,11 +40,21 @@ func renderHTML(t *testing.T, comp interface {
 
 func assertRenderedWithClass(t *testing.T, html, classToken string) {
 	t.Helper()
-	if strings.TrimSpace(html) == "" {
-		t.Fatal("expected non-empty rendered html")
+	// The HTML parser drops table fragments outside their parent elements.
+	switch {
+	case strings.HasPrefix(html, "<thead"):
+		html = "<table>" + html + "</table>"
+	case strings.HasPrefix(html, "<tr"):
+		html = "<table><tbody>" + html + "</tbody></table>"
+	case strings.HasPrefix(html, "<th"), strings.HasPrefix(html, "<td"):
+		html = "<table><tbody><tr>" + html + "</tr></tbody></table>"
 	}
-	if !strings.Contains(html, classToken) {
-		t.Fatalf("expected class token %q in rendered html", classToken)
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(html))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !doc.Find("[class]").HasClass(classToken) {
+		t.Fatalf("expected class token %q in %s", classToken, html)
 	}
 }
 
