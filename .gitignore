@@ -50,3 +50,5 @@ reports/
 
 /node_modules/
 /cmd/server/public/js/*.min.js
+
+/internal/ui/testdata/*.actual.html
